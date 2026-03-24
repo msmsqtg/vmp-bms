@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.invitation.mapper.InvitationMapper">
+    <select id="getActivityById" resultType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity">
+        SELECT * FROM vmp_inv_activity WHERE id = #{id} AND is_del = 0
+    </select>
+    
+    <select id="getActivityUiById" resultType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity">
+        SELECT * FROM vmp_inv_activity WHERE id = #{invitationId} AND is_del = 0
+    </select>
+    
+    <select id="getActivityList" resultType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity">
+        SELECT * FROM vmp_inv_activity WHERE is_del = 0 ORDER BY id DESC
+    </select>
+    
+    <insert id="insertActivity" parameterType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO vmp_inv_activity (
+            store_id, title, start_time, end_time, home_bg_pic, activity_type, activity_id, 
+            share_bg_url, share_bg_setting, carrier_type, carrier_setting, login_switch, 
+            login_whitelist_switch, login_setting, login_form, data_switch, data_setting, 
+            data_form, c_data_switch, c_data_setting, c_data_form, customer_switch, 
+            customer_setting, is_del, created_at, updated_at, create_by, update_by, 
+            tenant_id, name, activity_no, activity_switch, invitation_register_num_switch, 
+            invitation_register_num, sign_in_status, sign_in_settting, invite_url_qrcode, 
+            is_visit_sign_in, qrcode_validity, is_visit_sign_in_relation_activity, 
+            visit_sign_in_relation_activity_type, visit_sign_in_relation_activity_id, 
+            is_open_vote, whitelist_qty_switch, invitation_code_switch, whitelist_qty_switch_msg, 
+            invitation_code_switch_msg, third_url_switch, third_url, redirect_page, 
+            invitation_rule_switch, invitation_rule_setting, share_mode, share_qrcode_validity, 
+            third_vote_verify, third_vote_icon, third_vote_activity_no, third_exam_verify, 
+            third_exam_id, exchange_activity_no, invitation_code_num, team_up_switch, 
+            team_up_icon, team_up_id, team_purchase_switch, team_purchase_icon, top_dept_id
+        ) VALUES (
+            #{storeId}, #{title}, #{startTime}, #{endTime}, #{homeBgPic}, #{activityType}, #{activityId}, 
+            #{shareBgUrl}, #{shareBgSetting}, #{carrierType}, #{carrierSetting}, #{loginSwitch}, 
+            #{loginWhitelistSwitch}, #{loginSetting}, #{loginForm}, #{dataSwitch}, #{dataSetting}, 
+            #{dataForm}, #{cDataSwitch}, #{cDataSetting}, #{cDataForm}, #{customerSwitch}, 
+            #{customerSetting}, #{isDel}, #{createdAt}, #{updatedAt}, #{createBy}, #{updateBy}, 
+            #{tenantId}, #{name}, #{activityNo}, #{activitySwitch}, #{invitationRegisterNumSwitch}, 
+            #{invitationRegisterNum}, #{signInStatus}, #{signInSettting}, #{inviteUrlQrcode}, 
+            #{isVisitSignIn}, #{qrcodeValidity}, #{isVisitSignInRelationActivity}, 
+            #{visitSignInRelationActivityType}, #{visitSignInRelationActivityId}, 
+            #{isOpenVote}, #{whitelistQtySwitch}, #{invitationCodeSwitch}, #{whitelistQtySwitchMsg}, 
+            #{invitationCodeSwitchMsg}, #{thirdUrlSwitch}, #{thirdUrl}, #{redirectPage}, 
+            #{invitationRuleSwitch}, #{invitationRuleSetting}, #{shareMode}, #{shareQrcodeValidity}, 
+            #{thirdVoteVerify}, #{thirdVoteIcon}, #{thirdVoteActivityNo}, #{thirdExamVerify}, 
+            #{thirdExamId}, #{exchangeActivityNo}, #{invitationCodeNum}, #{teamUpSwitch}, 
+            #{teamUpIcon}, #{teamUpId}, #{teamPurchaseSwitch}, #{teamPurchaseIcon}, #{topDeptId}
+        )
+    </insert>
+    
+    <update id="updateActivity" parameterType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity">
+        UPDATE vmp_inv_activity SET
+            store_id = #{storeId}, title = #{title}, start_time = #{startTime}, end_time = #{endTime}, 
+            home_bg_pic = #{homeBgPic}, activity_type = #{activityType}, activity_id = #{activityId}, 
+            share_bg_url = #{shareBgUrl}, share_bg_setting = #{shareBgSetting}, carrier_type = #{carrierType}, 
+            carrier_setting = #{carrierSetting}, login_switch = #{loginSwitch}, 
+            login_whitelist_switch = #{loginWhitelistSwitch}, login_setting = #{loginSetting}, 
+            login_form = #{loginForm}, data_switch = #{dataSwitch}, data_setting = #{dataSetting}, 
+            data_form = #{dataForm}, c_data_switch = #{cDataSwitch}, c_data_setting = #{cDataSetting}, 
+            c_data_form = #{cDataForm}, customer_switch = #{customerSwitch}, 
+            customer_setting = #{customerSetting}, is_del = #{isDel}, updated_at = #{updatedAt}, 
+            update_by = #{updateBy}, name = #{name}, activity_no = #{activityNo}, 
+            activity_switch = #{activitySwitch}, invitation_register_num_switch = #{invitationRegisterNumSwitch}, 
+            invitation_register_num = #{invitationRegisterNum}, sign_in_status = #{signInStatus}, 
+            sign_in_settting = #{signInSettting}, invite_url_qrcode = #{inviteUrlQrcode}, 
+            is_visit_sign_in = #{isVisitSignIn}, qrcode_validity = #{qrcodeValidity}, 
+            is_visit_sign_in_relation_activity = #{isVisitSignInRelationActivity}, 
+            visit_sign_in_relation_activity_type = #{visitSignInRelationActivityType}, 
+            visit_sign_in_relation_activity_id = #{visitSignInRelationActivityId}, 
+            is_open_vote = #{isOpenVote}, whitelist_qty_switch = #{whitelistQtySwitch}, 
+            invitation_code_switch = #{invitationCodeSwitch}, whitelist_qty_switch_msg = #{whitelistQtySwitchMsg}, 
+            invitation_code_switch_msg = #{invitationCodeSwitchMsg}, third_url_switch = #{thirdUrlSwitch}, 
+            third_url = #{thirdUrl}, redirect_page = #{redirectPage}, 
+            invitation_rule_switch = #{invitationRuleSwitch}, invitation_rule_setting = #{invitationRuleSetting}, 
+            share_mode = #{shareMode}, share_qrcode_validity = #{shareQrcodeValidity}, 
+            third_vote_verify = #{thirdVoteVerify}, third_vote_icon = #{thirdVoteIcon}, 
+            third_vote_activity_no = #{thirdVoteActivityNo}, third_exam_verify = #{thirdExamVerify}, 
+            third_exam_id = #{thirdExamId}, exchange_activity_no = #{exchangeActivityNo}, 
+            invitation_code_num = #{invitationCodeNum}, team_up_switch = #{teamUpSwitch}, 
+            team_up_icon = #{teamUpIcon}, team_up_id = #{teamUpId}, 
+            team_purchase_switch = #{teamPurchaseSwitch}, team_purchase_icon = #{teamPurchaseIcon}, 
+            top_dept_id = #{topDeptId}
+        WHERE id = #{id}
+    </update>
+</mapper>

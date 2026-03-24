@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.vmp.bms.sys.dao.SysRoleImpOrgDao">
+    <delete id="deleteByRoleImpId">
+        delete from `sys_role_imp_org` where role_imp_id = #{roleImpId}
+    </delete>
+    <insert id="add" parameterType="SysRoleImpOrg" keyProperty="id" useGeneratedKeys="true">
+        insert into `sys_role_imp_org`(`role_imp_id`,`org_id`,`creator`,`create_date`)
+        values
+        <foreach collection="list" item="item" index="index" separator=",">
+            (#{item.roleImpId},#{item.orgId},#{item.creator},now())
+        </foreach>
+        <selectKey keyProperty="id" order="AFTER" resultType="int">
+            select last_insert_id()
+        </selectKey>
+    </insert>
+    <select id="findImpOrgListByRoleImpId" resultType="SysRoleImpOrg">
+        select * from sys_role_imp_org where role_imp_id = #{roleImpId} order by id desc
+    </select>
+</mapper>

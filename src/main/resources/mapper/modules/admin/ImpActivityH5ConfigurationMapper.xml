@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityH5ConfigurationMapper">
+    <select id="findOneById" resultType="ImpActivityH5Configuration">
+        select * from imp_activity_h5_configuration where id = #{id} ORDER BY id desc
+    </select>
+    <insert id="add" parameterType="ImpActivityH5Configuration" keyProperty="id" useGeneratedKeys="true">
+        insert into imp_activity_h5_configuration(`imp_id`, `header_image`, `background_image`, `ticker_switch`,
+                                                  `remark_switch`, `remark_icon`, `remark_pop_up`, `team_up_log_icon`,
+                                                  `my_prize_icon`,`my_team_icon`,`team_up_continue_invite_btn`,`no_team_goods_bg`,`in_team_goods_bg`,
+                                                  `team_up_now_btn`,`team_up_invite_switch`,`team_up_invite_btn`, `team_up_repeat_btn`,
+                                                  `team_up_success_btn`, `lucky_order_show_btn`,
+                                                  `background_image_of_button`, `bottom_image`,
+                                                  `team_up_success_pop_up`, `team_up_success_pop_up_btn`,
+                                                  `team_up_pop_up`, `team_up_btn`, `share_background_image`,
+                                                  `share_content`, `share_desc`, `agent_code_switch`,
+                                                  `agent_contact_switch`, `agent_info_background`,
+                                                  `error_background_image`,`team_up_fu_cards_pop_up`,`team_up_fu_cards_pop_up_btn`,`team_up_fu_cards_now_btn`, `create_time`, `update_time`)
+        values (#{impId}, #{headerImage}, #{backgroundImage}, #{tickerSwitch}, #{remarkSwitch}, #{remarkIcon},
+                #{remarkPopUp}, #{teamUpLogIcon}, #{myPrizeIcon}, #{myTeamIcon}, #{teamUpContinueInviteBtn}, #{noTeamGoodsBg}, #{inTeamGoodsBg},
+                #{teamUpNowBtn},#{teamUpInviteSwitch}, #{teamUpInviteBtn}, #{teamUpRepeatBtn},
+                #{teamUpSuccessBtn}, #{luckyOrderShowBtn}, #{backgroundImageOfButton}, #{bottomImage},
+                #{teamUpSuccessPopUp}, #{teamUpSuccessPopUpBtn}, #{teamUpPopUp}, #{teamUpBtn}, #{shareBackgroundImage},
+                #{shareContent}, #{shareDesc}, #{agentCodeSwitch}, #{agentContactSwitch}, #{agentInfoBackground},
+                #{errorBackgroundImage},#{teamUpFuCardsPopUp},#{teamUpFuCardsPopUpBtn},#{teamUpFuCardsNowBtn}, now(), now())
+    </insert>
+    <update id="update" parameterType="ImpActivityH5Configuration">
+        update imp_activity_h5_configuration
+        set `imp_id`                     = #{impId},
+            `header_image`               = #{headerImage},
+            `background_image`           = #{backgroundImage},
+            `ticker_switch`              = #{tickerSwitch},
+            `remark_switch`              = #{remarkSwitch},
+            `remark_icon`                = #{remarkIcon},
+            `remark_pop_up`              = #{remarkPopUp},
+            `team_up_log_icon`           = #{teamUpLogIcon},
+            `my_prize_icon`           = #{myPrizeIcon},
+            `my_team_icon`           = #{myTeamIcon},
+            `team_up_continue_invite_btn`           = #{teamUpContinueInviteBtn},
+            `no_team_goods_bg`           = #{noTeamGoodsBg},
+            `in_team_goods_bg`           = #{inTeamGoodsBg},
+            `team_up_now_btn`            = #{teamUpNowBtn},
+            `team_up_invite_switch`            = #{teamUpInviteSwitch},
+            `team_up_invite_btn`         = #{teamUpInviteBtn},
+            `team_up_repeat_btn`         = #{teamUpRepeatBtn},
+            `team_up_success_btn`        = #{teamUpSuccessBtn},
+            `lucky_order_show_btn`       = #{luckyOrderShowBtn},
+            `background_image_of_button` = #{backgroundImageOfButton},
+            `bottom_image`               = #{bottomImage},
+            `team_up_success_pop_up`     = #{teamUpSuccessPopUp},
+            `team_up_success_pop_up_btn` = #{teamUpSuccessPopUpBtn},
+            `team_up_pop_up`             = #{teamUpPopUp},
+            `team_up_btn`                = #{teamUpBtn},
+            `share_background_image`     = #{shareBackgroundImage},
+            `share_content`              = #{shareContent},
+            `share_desc`                 = #{shareDesc},
+            `agent_code_switch`          = #{agentCodeSwitch},
+            `agent_contact_switch`       = #{agentContactSwitch},
+            `agent_info_background`      = #{agentInfoBackground},
+            `error_background_image`     = #{errorBackgroundImage},
+            `team_up_fu_cards_pop_up`    = #{teamUpFuCardsPopUp},
+            `team_up_fu_cards_pop_up_btn`= #{teamUpFuCardsPopUpBtn},
+            `team_up_fu_cards_now_btn`   = #{teamUpFuCardsNowBtn},
+            `update_time`                = now()
+        where `id` = #{id}
+    </update>
+    <select id="findOneByImpId" resultType="ImpActivityH5Configuration">
+        select * from imp_activity_h5_configuration where imp_id = #{id} limit 1
+    </select>
+</mapper>

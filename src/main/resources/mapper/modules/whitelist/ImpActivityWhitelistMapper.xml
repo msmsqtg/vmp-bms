@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.whitelist.mapper.ImpActivityWhitelistMapper">
+    <select id="findListByImpIdAndTypeOne" resultType="ImpActivityWhitelist">
+        select * from imp_activity_whitelist where imp_id = #{impId} and name = #{name} and id_card_no = #{idCardNo} and status = 1 ORDER BY id desc
+    </select>
+
+    <select id="findListByImpIdAndCode" resultType="java.lang.String">
+        SELECT
+            distinct id_card_no
+        FROM
+            imp_activity_whitelist
+        <where>
+            <if test="true">
+                <![CDATA[ AND status in (1,3) ]]>
+            </if>
+            <if test="impId != null and impId > 0 ">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+            <if test="true">
+                <![CDATA[ AND id_card_no in  ]]>
+                <foreach collection="code" item="id" open="(" close=")" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="findListByImpIdAndSalesmanMobile" resultType="java.lang.String">
+        SELECT
+        DISTINCT salesman_mobile
+        FROM
+        imp_activity_whitelist
+        <where>
+            AND status IN (1, 3)
+
+            <if test="impId != null and impId > 0">
+                AND imp_id = #{impId}
+            </if>
+
+            <if test="mobile != null and mobile.size() > 0">
+                AND salesman_mobile IN
+                <foreach collection="mobile" item="id" open="(" close=")" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+
+    <insert id="batchInsertWhitelist" parameterType="java.util.List">
+        INSERT INTO imp_activity_whitelist (
+        type,
+        imp_id,
+        no,
+        id_card_no,
+        string_word,
+        numeric_word,
+        prize_level,
+        remark,
+        create_by,
+        create_time,
+        update_time,
+        salesman_mobile,
+        salesman_name,
+        salesman_code,
+        org_level_1,
+        org_level_2,
+        org_level_3,
+        user_type,
+        organization_id
+        )
+        VALUES
+        <foreach collection="list" item="whitelist" separator=",">
+            (
+            #{type},
+            #{impId},
+            #{no},
+            #{whitelist.idCardNo},
+            #{whitelist.stringWord},
+            #{whitelist.numericWord},
+            #{whitelist.prizeLevel},
+            #{whitelist.remark},
+            #{creator},
+            now(),
+            now(),
+            #{whitelist.salesmanMobile},
+            #{whitelist.salesmanName},
+            #{whitelist.salesmanCode},
+            #{whitelist.orgLevel1},
+            #{whitelist.orgLevel2},
+            #{whitelist.orgLevel3},
+            #{whitelist.userType},
+            #{whitelist.organizationId}
+            )
+        </foreach>
+    </insert>
+
+    <select id="findListByImpId" resultType="ImpActivityWhitelist">
+        SELECT
+        id,
+        type,
+        no,
+        imp_id,
+        name,
+        id_card_no,
+        prize_level,
+        status,
+        create_by,
+        use_time,
+        salesman_mobile,
+        salesman_name,
+        salesman_code,
+        org_level_1,
+        org_level_2,
+        org_level_3,
+        user_type,
+        create_time,
+        update_time,
+        delete_time,
+        string_word,
+        numeric_word,
+        CASE user_type
+        WHEN 215 THEN '新人'
+        WHEN 420 THEN '老人'
+        ELSE remark
+        END AS remark,
+        user_type
+        FROM
+            imp_activity_whitelist
+        <where>
+            <if test="startTime != null and startTime != ''">
+                <![CDATA[ AND create_time >= #{startTime} ]]>
+            </if>
+            <if test="endTime != null and endTime != ''">
+                <![CDATA[ AND create_time <=  #{endTime} ]]>
+            </if>
+            <if test="code != null and code != '' ">
+                <![CDATA[ AND id_card_no = #{code} ]]>
+            </if>
+            <if test="impId != null and impId > 0 ">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+            <if test="createUserId != null and createUserId != 0 ">
+                <![CDATA[ AND create_by = #{createUserId} ]]>
+            </if>
+            <if test="status != null and status != 0 ">
+                <![CDATA[ AND status = #{status} ]]>
+            </if>
+            <if test="salesmanMobile != null and salesmanMobile != '' ">
+                <![CDATA[ AND salesman_mobile like concat('%',#{salesmanMobile},'%') ]]>
+            </if>
+            <if test="salesmanName != null and salesmanName != '' ">
+                <![CDATA[ AND salesman_name like concat('%',#{salesmanName},'%') ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <delete id="batchDelete">
+        delete from imp_activity_whitelist where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        and create_by = #{createBy} and status = 1 and imp_id = #{impId}
+    </delete>
+
+    <select id="isContainUsedWhitelist" resultType="java.lang.Boolean">
+        SELECT
+        CASE
+        WHEN (
+        select count(*) from imp_activity_whitelist where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        and create_by = #{createBy} and status = 3 and imp_id = #{impId}
+        ) > 0
+        THEN FALSE
+        ELSE TRUE
+        END
+    </select>
+
+    <select id="findOneByImpIdAndCode" resultType="ImpActivityWhitelist">
+        select * from imp_activity_whitelist where imp_id = #{impId} and id_card_no = #{code} and status = 1 ORDER BY id desc
+    </select>
+
+    <select id="findOneByImpIdAndCodeStatus" resultType="ImpActivityWhitelist">
+        select * from imp_activity_whitelist where imp_id = #{impId} and id_card_no = #{code} and status = #{status} ORDER BY id desc
+    </select>
+
+    <update id="updateWhitelistStatus" parameterType="ImpActivityWhitelist">
+        update imp_activity_whitelist set `status` = #{status},`update_time` = now(),`use_time` = now() where `id` = #{id}
+    </update>
+
+    <select id="findOneById" resultType="ImpActivityWhitelist">
+        select * from imp_activity_whitelist where status = 1 and id = #{id} limit 1
+    </select>
+
+    <select id="selectByImpIdTypeAndMobile" resultType="ImpActivityWhitelist">
+        SELECT * FROM imp_activity_whitelist
+        WHERE imp_id = #{impId}
+          AND type = #{type}
+          AND salesman_mobile = #{salesmanMobile}
+          AND status != 2
+    </select>
+    
+    <select id="findListByMultipleConditions" resultType="ImpActivityWhitelist">
+        SELECT * FROM imp_activity_whitelist
+        WHERE imp_id = #{impId}
+          AND status = 1
+          <if test="name != null and name != ''">
+              AND name = #{name}
+          </if>
+          <if test="idCardNo != null and idCardNo != ''">
+              AND id_card_no = #{idCardNo}
+          </if>
+          <if test="phoneNo != null and phoneNo != ''">
+              AND phone_no = #{phoneNo}
+          </if>
+          <if test="numericWord != null and numericWord != ''">
+              AND numeric_word = #{numericWord}
+          </if>
+        <if test="salesmanName != null and salesmanName != ''">
+            AND salesman_name = #{salesmanName}
+        </if>
+          <if test="salesmanMobile != null and salesmanMobile != ''">
+              AND salesman_mobile = #{salesmanMobile}
+          </if>
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+</mapper>

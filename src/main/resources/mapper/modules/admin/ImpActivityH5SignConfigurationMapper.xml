@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityH5SignConfigurationMapper">
+    <select id="findOneById" resultType="ImpActivityH5SignConfiguration">
+        select * from imp_activity_h5_sign_configuration where id = #{id} ORDER BY id desc
+    </select>
+    <insert id="add" parameterType="ImpActivityH5SignConfiguration" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO imp_activity_h5_sign_configuration (
+            `imp_id`,
+            `step_circle_backcolor`,
+            `step_select_backcolor`,
+            `step_circle_bottom_image`,
+            `checkin_btn`,
+            `checkin_icon`,
+            `prize_back_image`,
+            `up_progress_color`,
+            `help_progress_color`,
+            `claim_prize_btn`,
+            `prize_no_standard_btn`,
+            `prize_left_btn`,
+            `prize_no_receive_btn`,
+            `activity_main_color`,
+            `submit_info_btn`,
+            `sign_background_image`,
+            `sign_btn`,
+            `private_agreement_background`,
+            `private_agreement_agree_btn`,
+            `private_agreement_text_color`,
+            `finish_header_image`,
+            `finish_background_image`,
+            `calendar_background_image`,
+            `calendar_text_color`,
+            `calendar_sign_background_image`,
+            `calendar_no_sign_background_image`,
+            `popup_background_image`,
+            `popup_btn`,
+            `popup_text_color`,
+            `create_time`,
+            `update_time`,
+            `prize_received_btn`
+        )
+        VALUES (
+                   #{impId},
+                   #{stepCircleBackcolor},
+                   #{stepSelectBackcolor},
+                   #{stepCircleBottomImage},
+                   #{checkinBtn},
+                   #{checkinIcon},
+                   #{prizeBackImage},
+                   #{upProgressColor},
+                   #{helpProgressColor},
+                   #{claimPrizeBtn},
+                   #{prizeNoStandardBtn},
+                   #{prizeLeftBtn},
+                   #{prizeNoReceiveBtn},
+                   #{activityMainColor},
+                   #{submitInfoBtn},
+                   #{signBackgroundImage},
+                   #{signBtn},
+                   #{privateAgreementBackground},
+                   #{privateAgreementAgreeBtn},
+                   #{privateAgreementTextColor},
+                   #{finishHeaderImage},
+                   #{finishBackgroundImage},
+                   #{calendarBackgroundImage},
+                   #{calendarTextColor},
+                   #{calendarSignBackgroundImage},
+                   #{calendarNoSignBackgroundImage},
+                   #{popupBackgroundImage},
+                   #{popupBtn},
+                   #{popupTextColor},
+                   NOW(),
+                   NOW(),
+                   #{prizeReceivedBtn}
+               );
+    </insert>
+    <update id="update" parameterType="ImpActivityH5SignConfiguration">
+        update imp_activity_h5_sign_configuration
+        set `imp_id`                     = #{impId},
+            `step_circle_backcolor`      = #{stepCircleBackcolor},
+            `step_select_backcolor`      = #{stepSelectBackcolor},
+            `step_circle_bottom_image`      = #{stepCircleBottomImage},
+            `checkin_btn`                = #{checkinBtn},
+            `checkin_icon`               = #{checkinIcon},
+            `prize_back_image`           = #{prizeBackImage},
+            `up_progress_color`          = #{upProgressColor},
+            `help_progress_color`        = #{helpProgressColor},
+            `claim_prize_btn`            = #{claimPrizeBtn},
+            `prize_no_standard_btn`      = #{prizeNoStandardBtn},
+            `prize_left_btn`             = #{prizeLeftBtn},
+            `prize_no_receive_btn`       = #{prizeNoReceiveBtn},
+            `activity_main_color`        = #{activityMainColor},
+            `submit_info_btn`            = #{submitInfoBtn},
+            `sign_background_image`      = #{signBackgroundImage},
+            `sign_btn`                   = #{signBtn},
+            `private_agreement_background` = #{privateAgreementBackground},
+            `private_agreement_agree_btn` = #{privateAgreementAgreeBtn},
+            `private_agreement_text_color` = #{privateAgreementTextColor},
+            `finish_header_image`        = #{finishHeaderImage},
+            `finish_background_image`    = #{finishBackgroundImage},
+            `calendar_background_image`  = #{calendarBackgroundImage},
+            `calendar_text_color`        = #{calendarTextColor},
+            `calendar_sign_background_image` = #{calendarSignBackgroundImage},
+            `calendar_no_sign_background_image` = #{calendarNoSignBackgroundImage},
+            `popup_background_image`     = #{popupBackgroundImage},
+            `popup_btn`                  = #{popupBtn},
+            `popup_text_color`           = #{popupTextColor},
+            `update_time`                = now(),
+            `prize_received_btn`         = #{prizeReceivedBtn}
+        where `id` = #{id}
+    </update>
+    <select id="findOneByImpId" resultType="ImpActivityH5SignConfiguration">
+        select * from imp_activity_h5_sign_configuration where imp_id = #{id} limit 1
+    </select>
+</mapper>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.report.mapper.ImpAdminDeptMapper">
+    <insert id="add" parameterType="ImpAdminDept" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO imp_admin_dept (`no`,`pid`,`pids`,`name`,`sort`,`status`,`creator`,`create_date`,`updater`,`update_date`,`remark`)
+        VALUES (#{no},#{pid},#{pids},#{name},#{sort},#{status},#{creator},now(),#{updater},NOW(),#{remark});
+    </insert>
+    <update id="update" parameterType="ImpAdminDept">
+        update imp_admin_dept
+            set `pid` = #{pid},`pids` = #{pids},`name` = #{name},`sort` = #{sort},`status` = #{status},`remark` = #{remark},`updater` = #{updater},`update_date` = now()
+        where `id` = #{id}
+    </update>
+
+    <update id="updateBatch" parameterType="ImpAdminDept">
+        update imp_admin_dept
+        set `status` = #{status},`updater` = #{updater},`update_date` = now()
+        where `id` in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </update>
+
+    <select id="findImpDeptListByIds" parameterType="java.util.List" resultType="ImpAdminDept">
+        select * from imp_admin_dept
+         where `id` in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="getImpAdminDeptInfo" resultType="ImpAdminDept">
+        SELECT
+            *
+        FROM
+            imp_admin_dept
+        <where>
+            <if test="true">
+                <![CDATA[ AND status != 3 ]]>
+            </if>
+            <if test="creator != null and creator != 0 ">
+                <![CDATA[ AND creator = #{creator} ]]>
+            </if>
+            <if test="no != null and no != ''">
+                <![CDATA[ AND no like concat('%',#{no},'%') ]]>
+            </if>
+            <if test="name != null and name != ''">
+                <![CDATA[ AND name like concat('%',#{name},'%') ]]>
+            </if>
+            <if test="status != null and status != 0 ">
+                <![CDATA[ AND status = #{status} ]]>
+            </if>
+            <if test="pid != null and pid != 0 ">
+                <![CDATA[ AND find_in_set(#{pid},pids) ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="findOneByName" resultType="ImpAdminDept">
+        select * from imp_admin_dept where creator = #{creator} and name = #{name} and status = 1 limit 1
+    </select>
+    <select id="findOneByIdAndCreator" resultType="ImpAdminDept">
+        select * from imp_admin_dept where creator = #{creator} and id = #{id} and status = 1 limit 1
+    </select>
+    <select id="findOneByNameAndId" resultType="ImpAdminDept">
+        select * from imp_admin_dept where creator = #{creator} and name = #{name} and id != #{id} and status = 1 limit 1
+    </select>
+    <select id="findOneById" resultType="ImpAdminDept">
+        select * from imp_admin_dept where id = #{id} limit 1
+    </select>
+    <select id="isLeafDept" resultType="java.lang.Boolean">
+        SELECT
+            CASE
+                WHEN (SELECT COUNT(*) FROM imp_admin_dept WHERE pid = #{id} and status = 1) > 0
+                    THEN FALSE
+                ELSE TRUE
+                END
+    </select>
+    <select id="findTopDeptListByCreator" resultType="ImpAdminDept">
+        select * from imp_admin_dept where creator = #{creator} and pid = 0 and status = 1
+    </select>
+    <select id="isDescendantOfParentByPath" parameterType="java.util.Map" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM imp_admin_dept
+        WHERE find_in_set(#{topDeptId},pids) and `name` = #{orgName} and status != 3
+    </select>
+    <select id="isDescendantOfParentByPathUsable" parameterType="java.util.Map" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM imp_admin_dept
+        WHERE find_in_set(#{topDeptId},pids) and `name` = #{orgName} and status = 1
+    </select>
+    <select id="isDescendantOfParentByPathExcludeSelf" parameterType="java.util.Map" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM imp_admin_dept
+        WHERE find_in_set(#{topDeptId},pids) and `name` = #{orgName} and id != #{id} and status != 3
+    </select>
+    <select id="getImpAdminDeptInfoH5" resultType="ImpAdminDept">
+        SELECT
+        *
+        FROM
+        imp_admin_dept
+        <where>
+            <if test="true">
+                <![CDATA[ AND status = 1 ]]>
+            </if>
+            <if test="creator != null and creator != 0 ">
+                <![CDATA[ AND creator = #{creator} ]]>
+            </if>
+            <if test="no != null and no != ''">
+                <![CDATA[ AND no like concat('%',#{no},'%') ]]>
+            </if>
+            <if test="name != null and name != ''">
+                <![CDATA[ AND name like concat('%',#{name},'%') ]]>
+            </if>
+            <if test="status != null and status != 0 ">
+                <![CDATA[ AND status = #{status} ]]>
+            </if>
+            <if test="pid != null and pid != 0 ">
+                <![CDATA[ AND find_in_set(#{pid},pids) ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="findOneByTopIdAndName" resultType="ImpAdminDept">
+        select * from imp_admin_dept where find_in_set(#{topDeptId},pids) and name = #{name} and status = 1 limit 1
+    </select>
+</mapper>

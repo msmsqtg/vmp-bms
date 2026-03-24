@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.whitelist.mapper.ImpActivityWhitelistLogMapper">
+    <insert id="addSingle" parameterType="ImpActivityWhitelistLog" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO imp_activity_whitelist_log (imp_id,import_no,content,is_del,create_time,update_time)
+        VALUE
+        (#{impId},#{importNo},#{content}, #{isDel},now(),now())
+    </insert>
+    <select id="findListByImpIdAndImportNo" resultType="ImpActivityWhitelistLog">
+        SELECT
+            *
+        FROM
+            imp_activity_whitelist_log
+        <where>
+            <if test="importNo != null and importNo != '' ">
+                <![CDATA[ AND import_no = #{importNo} ]]>
+            </if>
+            <if test="true">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

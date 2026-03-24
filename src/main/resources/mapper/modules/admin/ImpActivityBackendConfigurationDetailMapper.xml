@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityBackendConfigurationDetailMapper">
+    <select id="findOneById" resultType="ImpActivityBackendConfigurationDetail">
+        select * from imp_activity_backend_configuration_detail where id = #{id} ORDER BY id desc
+    </select>
+    <insert id="add" parameterType="ImpActivityBackendConfigurationDetail" keyProperty="id" useGeneratedKeys="true">
+        insert into imp_activity_backend_configuration_detail(`imp_id`,
+                                                              `team_type`,
+                                                              `whitelist_type`,
+                                                              `non_designate_customer_msg`,
+                                                              `multiple_times_switch`,
+                                                              `multiple_times_msg`,
+                                                              `multiple_help_switch`,
+                                                              `multiple_help_msg`,
+                                                              `sign_rules`,
+                                                              `rules`,
+                                                              `validity_period`,
+                                                              `participation_num`,
+                                                              `blacklist_switch`,
+                                                              `blacklist_msg`,
+                                                              `lucky_limit_max`,
+                                                              `team_up_limit_switch`,
+                                                              `team_up_limit_max`,
+                                                              `team_up_limit_msg`,
+                                                              `order_type`,
+                                                              `order_open_time`,
+                                                              `wx_openid_switch`,
+                                                              `wx_openid_msg`,
+                                                              `user_phone_switch`,
+                                                              `user_phone_msg`,
+                                                              `prize_draw_mode`,
+                                                              `designate_customer_type`,
+                                                              `fu_cards_switch`,
+                                                              `create_time`,
+                                                              `update_time`)
+        values (#{impId},
+                #{teamType},
+                #{whitelistType},
+                #{nonDesignateCustomerMsg},
+                #{multipleTimesSwitch},
+                #{multipleTimesMsg},
+                #{multipleHelpSwitch},
+                #{multipleHelpMsg},
+                #{signRules},
+                #{rules},
+                #{validityPeriod},
+                #{participationNum},
+                #{blacklistSwitch},
+                #{blacklistMsg},
+                #{luckyLimitMax},
+                #{teamUpLimitSwitch},
+                #{teamUpLimitMax},
+                #{teamUpLimitMsg},
+                #{orderType},
+                #{orderOpenTime},
+                #{wxOpenidSwitch},
+                #{wxOpenidMsg},
+                #{userPhoneSwitch},
+                #{userPhoneMsg},
+                #{prizeDrawMode},
+                #{designateCustomerType},
+                #{fuCardsSwitch},
+                now(),
+                now())
+    </insert>
+    <update id="update" parameterType="ImpActivityBackendConfigurationDetail">
+        update imp_activity_backend_configuration_detail
+        set `imp_id` = #{impId},
+            `team_type` = #{teamType},
+            `whitelist_type` = #{whitelistType},
+            `non_designate_customer_msg` = #{nonDesignateCustomerMsg},
+            `multiple_times_switch` = #{multipleTimesSwitch},
+            `multiple_times_msg` = #{multipleTimesMsg},
+            `multiple_help_switch` = #{multipleHelpSwitch},
+            `multiple_help_msg` = #{multipleHelpMsg},
+            `sign_rules` = #{signRules},
+            `rules` = #{rules},
+            `validity_period` = #{validityPeriod},
+            `participation_num` = #{participationNum},
+            `blacklist_switch` = #{blacklistSwitch},
+            `blacklist_msg` = #{blacklistMsg},
+            `lucky_limit_max` = #{luckyLimitMax},
+            `team_up_limit_switch` = #{teamUpLimitSwitch},
+            `team_up_limit_max` = #{teamUpLimitMax},
+            `team_up_limit_msg` = #{teamUpLimitMsg},
+            `order_type` = #{orderType},
+            `order_open_time` = #{orderOpenTime},
+            `wx_openid_switch` = #{wxOpenidSwitch},
+            `wx_openid_msg` = #{wxOpenidMsg},
+            `user_phone_switch` = #{userPhoneSwitch},
+            `user_phone_msg` = #{userPhoneMsg},
+            `prize_draw_mode` = #{prizeDrawMode},
+            `designate_customer_type` = #{designateCustomerType},
+            `multiple_help_switch` = #{multipleHelpSwitch},
+            `fu_cards_switch` = #{fuCardsSwitch},
+            `update_time` = now()
+        where `id` = #{id}
+    </update>
+    <select id="findOneByImpId" resultType="ImpActivityBackendConfigurationDetail">
+        select * from imp_activity_backend_configuration_detail where imp_id = #{id} limit 1
+    </select>
+</mapper>

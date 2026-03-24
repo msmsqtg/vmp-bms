@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.code.mapper.ImpActivityDownloadLogMapper">
+    <insert id="add" parameterType="ImpActivityDownloadLog">
+        INSERT INTO imp_activity_download_log (imp_id,file_name,params,download_url,status,created_time,file_type,report_type,remark,user_id)
+        VALUES (#{impId},#{fileName}, #{params}, #{downloadUrl}, #{status},now(),#{fileType},#{reportType},#{remark},#{userId})
+    </insert>
+    <select id="logList" resultType="ImpActivityDownloadLog">
+        SELECT
+            *
+        FROM
+            imp_activity_download_log
+        <where>
+            <if test="params != null and params != '' ">
+                <![CDATA[ AND params like concat('%',#{params},'%') ]]>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                <![CDATA[ AND created_time >= #{startTime} ]]>
+            </if>
+            <if test="endTime != null and endTime != ''">
+                <![CDATA[ AND created_time <=  #{endTime} ]]>
+            </if>
+            <if test="status != null and status != 0 ">
+                <![CDATA[ AND status = #{status} ]]>
+            </if>
+            <if test="true">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+            <if test="fileType != null and fileType != 0 ">
+                <![CDATA[ AND file_type = #{fileType} ]]>
+            </if>
+            <if test="reportType != null and reportType != 0 ">
+                <![CDATA[ AND report_type = #{reportType} ]]>
+            </if>
+            <if test="userId != null and userId != 0 ">
+                <![CDATA[ AND user_id = #{userId} ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

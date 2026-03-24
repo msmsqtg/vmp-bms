@@ -1,0 +1,23 @@
+spring:
+  messages:
+    encoding: UTF-8
+    basename: i18n/messages
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher # 修复 Swagger NPE 的关键
+  jackson:
+    parser:
+      allow_unquoted_control_chars: true  # 允许换行符等控制字符
+      allow_single_quotes: true           # 允许单引号（可选）
+
+# Swagger 基础开关（具体的详细配置建议上云或放配置类）
+springfox:
+  documentation:
+    swagger:
+      enabled: true
+
+# 日志配置（如果不随环境变化，放这里；如果变，建议放 Nacos）
+logging:
+  level:
+    root: info
+    com.vmp: debug

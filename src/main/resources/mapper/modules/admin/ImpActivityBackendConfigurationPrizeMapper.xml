@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityBackendConfigurationPrizeMapper">
+    <select id="findOneById" resultType="ImpActivityBackendConfigurationPrize">
+        select *
+        from imp_activity_backend_configuration_prize
+        where id = #{id}
+        ORDER BY id desc
+    </select>
+    <select id="findOneByImpIdAndType" resultType="ImpActivityBackendConfigurationPrize">
+        select *
+        from imp_activity_backend_configuration_prize
+        where imp_id = #{impId}
+          and prize_type = #{type} limit 1
+    </select>
+    <insert id="add" parameterType="ImpActivityBackendConfigurationPrize" keyProperty="id" useGeneratedKeys="true">
+        insert into imp_activity_backend_configuration_prize(`imp_id`, `prize_type`, `product_type`, `has_help_prize`,
+                                                             `name`, `price`, `team_price`, `stock`, `validity_period`,
+                                                             `team_num`, `is_quota`, `quota_num`, `quo_msg`, `thumb`,
+                                                             `descr_image`, `descr`, `qty`,`prize_level`,`custome_prize_name`, `create_time`,
+                                                             `update_time`,`supply_chain_spu_id`,`validity_period_start`,`validity_period_end`)
+        values (#{impId}, #{prizeType}, #{productType}, #{hasHelpPrize}, #{name}, #{price}, #{teamPrice}, #{stock},
+                #{validityPeriod}, #{teamNum}, #{isQuota}, #{quotaNum}, #{quoMsg}, #{thumb}, #{descrImage}, #{descr},
+                #{qty},#{prizeLevel},#{customePrizeName}, now(), now(),#{supplyChainSpuId},#{validityPeriodStart},#{validityPeriodEnd})
+    </insert>
+    <update id="update" parameterType="ImpActivityBackendConfigurationPrize">
+        update imp_activity_backend_configuration_prize
+        set `prize_type`      = #{prizeType},
+            `product_type`    = #{productType},
+            `has_help_prize`  = #{hasHelpPrize},
+            `name`            = #{name},
+            `price`           = #{price},
+            `team_price`      = #{teamPrice},
+            `stock`           = #{stock},
+            `validity_period` = #{validityPeriod},
+            `team_num`        = #{teamNum},
+            `is_quota`        = #{isQuota},
+            `quota_num`       = #{quotaNum},
+            `quo_msg`         = #{quoMsg},
+            `thumb`           = #{thumb},
+            `descr_image`     = #{descrImage},
+            `descr`           = #{descr},
+            `qty`             = #{qty},
+            `prize_level`             = #{prizeLevel},
+            `custome_prize_name`             = #{customePrizeName},
+            `update_time`     = now(),
+            `supply_chain_spu_id` = #{supplyChainSpuId},
+            `validity_period_start` = #{validityPeriodStart},
+            `validity_period_end` = #{validityPeriodEnd}
+        where `id` = #{id}
+    </update>
+    <select id="findByImpId" resultType="ImpActivityBackendConfigurationPrize">
+        select *
+        from imp_activity_backend_configuration_prize
+        where imp_id = #{id}
+    </select>
+    <select id="findByImpIdAndType" resultType="ImpActivityBackendConfigurationPrize">
+        select *
+        from imp_activity_backend_configuration_prize
+        where imp_id = #{impId}
+          and prize_type = #{type}
+    </select>
+    <update id="updateQty" parameterType="ImpActivityBackendConfigurationPrize">
+        update imp_activity_backend_configuration_prize
+        set `qty`         = qty - #{num},
+            `update_time` = now()
+        where `id` = #{productId}
+    </update>
+    <delete id="del" parameterType="ImpActivityBackendConfigurationPrize">
+        delete
+        from imp_activity_backend_configuration_prize
+        where `id` = #{id}
+    </delete>
+    <select id="findOneByImpIdAndCode" resultType="ImpActivityBackendConfigurationPrize">
+        select *
+        from imp_activity_backend_configuration_prize
+        where imp_id = #{impId}
+          and prize_level = #{prizeLevel} limit 1
+    </select>
+    <select id="findListByImpIdPrizeTypeAndLevel" resultType="java.lang.Integer">
+        SELECT
+        distinct prize_level
+        FROM
+        imp_activity_backend_configuration_prize
+        <where>
+            <if test="impId != null and impId != 0 ">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+            <if test="prizeType != null and prizeType != 0 ">
+                <![CDATA[ AND prize_type = #{prizeType} ]]>
+            </if>
+            <if test="true">
+                <![CDATA[ AND prize_level in  ]]>
+                <foreach collection="level" item="no" open="(" close=")" separator=",">
+                    #{no}
+                </foreach>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="getImpTeamPrizeList" resultType="ImpActivityBackendConfigurationPrize">
+        SELECT * FROM imp_activity_backend_configuration_prize
+        <where>
+            <if test="impId != null and impId != 0 and impId != ''">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+            <if test="name != null and name != ''">
+                <![CDATA[ AND name like CONCAT('%', #{name}, '%') ]]>
+            </if>
+            <if test="prizeType != null and prizeType != 0 and prizeType != '' ">
+                <![CDATA[ AND prize_type = #{prizeType}  ]]>
+            </if>
+            <if test="listType != null and listType == 2 ">
+                #已过期的健步走虚拟商品不返回
+                <![CDATA[ AND NOT (product_type = 2 AND prize_type = 4 AND validity_period_end <= NOW()) ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="findIdAndNameByImpId" resultType="java.util.Map">
+        SELECT id, name, thumb
+        FROM imp_activity_backend_configuration_prize
+        WHERE imp_id = #{impId}
+    </select>
+
+</mapper>

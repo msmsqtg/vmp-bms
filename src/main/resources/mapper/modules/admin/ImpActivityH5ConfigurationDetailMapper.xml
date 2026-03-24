@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityH5ConfigurationDetailMapper">
+    <select id="findOneById" resultType="ImpActivityH5ConfigurationDetail">
+        select * from imp_activity_h5_configuration_detail where id = #{id} ORDER BY id desc
+    </select>
+    <insert id="add" parameterType="ImpActivityH5ConfigurationDetail" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO imp_activity_h5_configuration_detail (
+            `imp_id`,
+            `header_image`,
+            `background_image`,
+            `home_switch`,
+            `home_icon`,
+            `goods_bg`,
+            `team_up_invite_btn`,
+            `background_image_of_button`,
+            `bottom_image`,
+            `team_buy_success_btn`,
+            `team_buy_fail_btn`,
+            `friend_enter_bg`,
+            `friend_enter_btn`,
+            `friend_help_bg`,
+            `friend_help_btn`,
+            `friend_help_text_color`,
+            `share_background_image`,
+            `share_content`,
+            `share_desc`,
+            `create_time`,
+            `update_time`
+        )
+        VALUES (
+                   #{impId},
+                   #{headerImage},
+                   #{backgroundImage},
+                   #{homeSwitch},
+                   #{homeIcon},
+                   #{goodsBg},
+                   #{teamUpInviteBtn},
+                   #{backgroundImageOfButton},
+                   #{bottomImage},
+                   #{teamBuySuccessBtn},
+                   #{teamBuyFailBtn},
+                   #{friendEnterBg},
+                   #{friendEnterBtn},
+                   #{friendHelpBg},
+                   #{friendHelpBtn},
+                   #{friendHelpTextColor},
+                   #{shareBackgroundImage},
+                   #{shareContent},
+                   #{shareDesc},
+                   NOW(),
+                   NOW()
+               );
+    </insert>
+    <update id="update" parameterType="ImpActivityH5ConfigurationDetail">
+        update imp_activity_h5_configuration_detail
+        set `imp_id`                     = #{impId},
+            `header_image`               = #{headerImage},
+            `background_image`           = #{backgroundImage},
+            `home_switch`                = #{homeSwitch},
+            `home_icon`                  = #{homeIcon},
+            `goods_bg`                   = #{goodsBg},
+            `team_up_invite_btn`          = #{teamUpInviteBtn},
+            `background_image_of_button` = #{backgroundImageOfButton},
+            `bottom_image`               = #{bottomImage},
+            `team_buy_success_btn`       = #{teamBuySuccessBtn},
+            `team_buy_fail_btn`          = #{teamBuyFailBtn},
+            `friend_enter_bg`            = #{friendEnterBg},
+            `friend_enter_btn`           = #{friendEnterBtn},
+            `friend_help_bg`             = #{friendHelpBg},
+            `friend_help_btn`            = #{friendHelpBtn},
+            `friend_help_text_color`      = #{friendHelpTextColor},
+            `share_background_image`     = #{shareBackgroundImage},
+            `share_content`              = #{shareContent},
+            `share_desc`                 = #{shareDesc},
+            `update_time`                = now()
+        where `id` = #{id}
+
+    </update>
+    <select id="findOneByImpId" resultType="ImpActivityH5ConfigurationDetail">
+        select * from imp_activity_h5_configuration_detail where imp_id = #{id} limit 1
+    </select>
+</mapper>

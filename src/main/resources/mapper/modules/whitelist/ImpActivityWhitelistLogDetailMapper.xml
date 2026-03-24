@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.whitelist.mapper.ImpActivityWhitelistLogDetailMapper">
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO imp_activity_whitelist_log_detail (log_id,import_no,table_line,content,status,status_reason,is_del,create_time,update_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.logId},#{item.importNo},#{item.tableLine},#{item.content},#{item.status},#{item.statusReason},#{item.isDel},now(),now())
+        </foreach>
+    </insert>
+    <select id="findListByLogId" resultType="ImpActivityWhitelistLogDetail">
+        SELECT
+            *
+        FROM
+            imp_activity_whitelist_log_detail
+        <where>
+            <if test="true">
+                <![CDATA[ AND log_id = #{logId} ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

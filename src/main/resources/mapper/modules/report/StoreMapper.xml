@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.report.mapper.StoreMapper">
+    <select id="getStoreInfoByWhitelistSwitch" resultType="java.util.HashMap">
+        SELECT
+        s.store_id AS imp_id,
+        a.name AS name
+        FROM
+        goodbuy.gb_store_setting s
+        INNER JOIN
+        goodbuy.gb_store_app a ON s.store_id = a.id
+        WHERE
+        s.`key` = 'mobile_login_whitelist_switch'
+        AND s.`value` = '2'
+        AND s.is_del = 0
+        AND a.is_del = 0
+        <if test="name != null and name != ''">
+            AND a.name LIKE CONCAT('%', #{name}, '%')
+        </if>
+    </select>
+
+    <select id="getReportOrgIdByStoreId" resultType="java.lang.String">
+        SELECT
+            `value`
+        FROM
+            goodbuy.gb_store_setting
+        WHERE
+            store_id = #{storeId}
+          AND `key` = 'store_report_org_id'
+          AND is_del = 0
+        LIMIT 1
+    </select>
+
+    <select id="selectAgentIntegralReport" resultType="com.vmp.bms.modules.xbox.vo.AgentIntegralReportVO">
+        SELECT
+        -- 机构与业务员信息 (来自 imp_admin 库)
+        aw.id,
+        aw.org_level_1 AS orgLevel1,
+        aw.org_level_2 AS orgLevel2,
+        aw.org_level_3 AS orgLevel3,
+        aw.salesman_name AS salesmanName,
+        aw.salesman_code AS salesmanCode,
+        CASE
+        WHEN aw.user_type = 215 THEN '215'
+        WHEN aw.user_type = 420 THEN '420'
+        ELSE '未知'
+        END AS userType,
+
+        -- 积分与档位信息 (来自 goodbuy 库)
+        ia.available_balance AS availableBalance,
+        ui.identity_name AS identityName
+        FROM imp_admin.imp_activity_whitelist aw
+
+        -- 1. 关联会员表 (CONVERT 防止字符集冲突导致索引失效)
+        INNER JOIN goodbuy.gb_user u
+        ON aw.imp_id = u.store_id
+        AND aw.salesman_mobile = CONVERT(u.mobile USING utf8mb4)
+
+        -- 2. 关联店铺专属客户表 (获取 identity_id)
+        INNER JOIN goodbuy.gb_store_customer sc
+        ON u.id = sc.user_id
+        AND u.store_id = sc.store_id
+        AND sc.is_del = 0
+
+        -- 3. 关联用户身份表 (获取档位名称)
+        LEFT JOIN goodbuy.gb_user_identity ui
+        ON sc.identity_id = ui.id
+        AND ui.is_del = 0
+
+        -- 4. 关联积分账户表 (获取余额)
+        INNER JOIN goodbuy.gb_user_integral_account ia
+        ON u.id = ia.uid
+        AND u.store_id = ia.store_id
+        AND ia.is_del = 0
+        AND ia.account_type = 1
+
+        <where>
+            aw.type = 2
+            AND aw.status = 1
+
+            <if test="storeId != null">
+                AND aw.imp_id = #{storeId}
+            </if>
+
+            <if test="salesmanName != null and salesmanName != ''">
+                AND aw.salesman_name LIKE CONCAT('%', #{salesmanName}, '%')
+            </if>
+
+            <if test="orgNames != null and orgNames.size() > 0">
+                AND (
+<!--                aw.org_level_1 IN-->
+<!--                <foreach collection="orgNames" item="name" open="(" separator="," close=")">-->
+<!--                    #{name}-->
+<!--                </foreach>-->
+<!--                OR aw.org_level_2 IN-->
+<!--                <foreach collection="orgNames" item="name" open="(" separator="," close=")">-->
+<!--                    #{name}-->
+<!--                </foreach>-->
+<!--                OR -->
+                aw.org_level_3 IN
+                <foreach collection="orgNames" item="name" open="(" separator="," close=")">
+                    #{name}
+                </foreach>
+                )
+            </if>
+        </where>
+        ORDER BY aw.create_time DESC
+    </select>
+
+    <select id="selectVisitRecordReport" resultType="com.vmp.bms.modules.xbox.vo.VisitRecordVO">
+        SELECT
+        org_level_1 AS orgLevel1,
+        org_level_2 AS orgLevel2,
+        org_level_3 AS orgLevel3,
+        salesman_name AS salesmanName,
+        salesman_code AS salesmanCode,
+        CASE
+        WHEN user_type = 1 THEN '215'
+        WHEN user_type = 2 THEN '420'
+        ELSE '未知'
+        END AS userType,
+        customer_name AS customerName,
+        INSERT(customer_mobile, 4, 4, '****') AS customerMobile,
+        DATE_FORMAT(create_time, '%Y-%m-%d %H:%i:%s') AS createTime,
+        address,
+        remark
+        FROM goodbuy.gb_store_user_login_visit_record
+        <where>
+            status = 1
+            AND store_id = #{req.activityId}
+
+            <if test="req.salesmanName != null and req.salesmanName != ''">
+                AND salesman_name LIKE CONCAT('%', #{req.salesmanName}, '%')
+            </if>
+
+            <if test="req.customerMobile != null and req.customerMobile != ''">
+                AND customer_mobile = #{req.customerMobile}
+            </if>
+
+            <if test="req.startTime != null and req.startTime != ''">
+                AND create_time &gt;= #{req.startTime}
+            </if>
+            <if test="req.endTime != null and req.endTime != ''">
+                AND create_time &lt;= #{req.endTime}
+            </if>
+
+            <if test="orgNames != null and orgNames.size() > 0">
+                AND (
+<!--                org_level_1 IN-->
+<!--                <foreach collection="orgNames" item="item" open="(" separator="," close=")">-->
+<!--                    #{item}-->
+<!--                </foreach>-->
+<!--                OR org_level_2 IN-->
+<!--                <foreach collection="orgNames" item="item" open="(" separator="," close=")">-->
+<!--                    #{item}-->
+<!--                </foreach>-->
+<!--                OR -->
+                org_level_3 IN
+                <foreach collection="orgNames" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+                )
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+</mapper>

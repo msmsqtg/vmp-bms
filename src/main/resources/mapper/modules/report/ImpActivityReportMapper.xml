@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.report.mapper.ImpActivityReportMapper">
+    <select id="findReportInfoByImpType" resultType="ImpActivityReport">
+        select * from imp_activity_report where imp_type = #{impType} order by id
+    </select>
+    <select id="findOneById" resultType="ImpActivityReport">
+        select * from imp_activity_report where id = #{id} order by id limit 1
+    </select>
+</mapper>

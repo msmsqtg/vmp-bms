@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityH5DrawConfigurationMapper">
+    <select id="findOneById" resultType="ImpActivityH5DrawConfiguration">
+        select * from imp_activity_h5_draw_configuration where id = #{id} ORDER BY id desc
+    </select>
+    <insert id="add" parameterType="ImpActivityH5DrawConfiguration" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO imp_activity_h5_draw_configuration (
+            `imp_id`,
+            `draw_code_switch`,
+            `draw_code_icon`,
+            `draw_code_btn`,
+            `draw_code_default_btn`,
+            `draw_code_default_back_image`,
+            `draw_code_finish_btn`,
+            `draw_code_finish_back_image`,
+            `draw_code_result_switch`,
+            `draw_code_result_img`,
+            `draw_code_result_btn_color`,
+            `draw_code_default_img`,
+            `draw_code_default_name`,
+            `draw_code_fail_img`,
+            `draw_code_fail_name`,
+            `draw_code_header_img`,
+            `prize_qty_switch`,
+            `create_time`,
+            `update_time`
+        )
+        VALUES (
+                   #{impId},
+                   #{drawCodeSwitch},
+                   #{drawCodeIcon},
+                   #{drawCodeBtn},
+                   #{drawCodeDefaultBtn},
+                   #{drawCodeDefaultBackImage},
+                   #{drawCodeFinishBtn},
+                   #{drawCodeFinishBackImage},
+                   #{drawCodeResultSwitch},
+                   #{drawCodeResultImg},
+                   #{drawCodeResultBtnColor},
+                   #{drawCodeDefaultImg},
+                   #{drawCodeDefaultName},
+                   #{drawCodeFailImg},
+                   #{drawCodeFailName},
+                   #{drawCodeHeaderImg},
+                   #{prizeQtySwitch},
+                   NOW(),
+                   NOW()
+               );
+    </insert>
+    <update id="update" parameterType="ImpActivityH5DrawConfiguration">
+        update imp_activity_h5_draw_configuration
+        set `imp_id`                     = #{impId},
+            `draw_code_switch`           = #{drawCodeSwitch},
+            `draw_code_icon`             = #{drawCodeIcon},
+            `draw_code_btn`              = #{drawCodeBtn},
+            `draw_code_default_btn`      = #{drawCodeDefaultBtn},
+            `draw_code_default_back_image`      = #{drawCodeDefaultBackImage},
+            `draw_code_finish_btn`      = #{drawCodeFinishBtn},
+            `draw_code_finish_back_image`      = #{drawCodeFinishBackImage},
+            `draw_code_result_switch`    = #{drawCodeResultSwitch},
+            `draw_code_result_img`       = #{drawCodeResultImg},
+            `draw_code_result_btn_color` = #{drawCodeResultBtnColor},
+            `draw_code_default_img`      = #{drawCodeDefaultImg},
+            `draw_code_default_name`     = #{drawCodeDefaultName},
+            `draw_code_fail_img`         = #{drawCodeFailImg},
+            `draw_code_fail_name`        = #{drawCodeFailName},
+            `draw_code_header_img`       = #{drawCodeHeaderImg},
+            `prize_qty_switch`           = #{prizeQtySwitch},
+            `update_time`                = now()
+        where `id` = #{id}
+
+    </update>
+    <select id="findOneByImpId" resultType="ImpActivityH5DrawConfiguration">
+        select * from imp_activity_h5_draw_configuration where imp_id = #{id} limit 1
+    </select>
+</mapper>

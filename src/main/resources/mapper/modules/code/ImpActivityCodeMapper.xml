@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.code.mapper.ImpActivityCodeMapper">
+    <insert id="batchInsertCode" parameterType="java.util.List">
+        INSERT INTO imp_activity_code (imp_id,no,code,status,create_by,create_time,update_time)
+        VALUES
+        <foreach collection="list" item="code" separator=",">
+            (#{code.impId},#{code.no}, #{code.code}, #{code.status}, #{code.createBy},now(),now())
+        </foreach>
+    </insert>
+    <delete id="batchDelete">
+        delete from imp_activity_code where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        and create_by = #{createBy} and status = 1 and imp_id = #{impId}
+    </delete>
+    <select id="isContainUsedCode" resultType="java.lang.Boolean">
+        SELECT
+            CASE
+                WHEN (
+                    select count(*) from imp_activity_code where id in
+                        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+                            #{id}
+                        </foreach>
+                        and create_by = #{createBy} and status = 2 and imp_id = #{impId}
+                    ) > 0
+                    THEN FALSE
+                ELSE TRUE
+                END
+    </select>
+    <select id="codeList" resultType="ImpActivityCode">
+        SELECT
+        *
+        FROM
+        imp_activity_code
+        <where>
+            <if test="code != null and code != '' ">
+                <![CDATA[ AND BINARY code = #{code} ]]>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                <![CDATA[ AND use_time >= #{startTime} ]]>
+            </if>
+            <if test="endTime != null and endTime != ''">
+                <![CDATA[ AND use_time <=  #{endTime} ]]>
+            </if>
+            <if test="status != null and status != 0 ">
+                <![CDATA[ AND status = #{status} ]]>
+            </if>
+            <if test="true">
+                <![CDATA[ AND imp_id = #{impId} AND create_by = #{createUserId} ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="fineOneByImpIdAndCode" resultType="ImpActivityCode">
+        select * from imp_activity_code where imp_id = #{impId} and BINARY code = #{code} limit 1
+    </select>
+
+    <update id="updateCodeStatus" parameterType="ImpActivityCode">
+        update imp_activity_code
+        set `status` = #{status},
+            `update_time` = now(),
+            `imp_user_id` = #{impUserId},
+            `imp_user_phone` = #{impUserPhone},
+            `use_time` = now()
+        where `id` = #{id}
+    </update>
+    <select id="findListByImpIdAndCode" resultType="java.lang.String">
+        SELECT
+        distinct code
+        FROM
+        imp_activity_code
+        <where>
+            <if test="true">
+                <![CDATA[ AND status in (1,2) ]]>
+            </if>
+            <if test="impId != null and impId > 0 ">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+            <if test="true">
+                <![CDATA[ AND BINARY code in  ]]>
+                <foreach collection="code" item="id" open="(" close=")" separator=",">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

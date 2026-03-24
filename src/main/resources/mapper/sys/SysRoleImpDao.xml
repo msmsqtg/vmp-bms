@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.vmp.bms.sys.dao.SysRoleImpDao">
+    <insert id="add" parameterType="SysRoleImp" keyProperty="id" useGeneratedKeys="true">
+        INSERT INTO sys_role_imp (`role_id`,`imp_id`,`imp_type`,`mask_status`,`creator`,`create_date`)
+        VALUES (#{roleId},#{impId},#{impType},#{maskStatus},#{creator},now());
+    </insert>
+
+    <select id="findOneById" resultType="SysRoleImp">
+        select * from sys_role_imp where role_id = #{roleId} and imp_id = #{impId} and status = 1 order by id desc limit 1
+    </select>
+    <select id="findOneByKeyId" resultType="SysRoleImp">
+        select * from sys_role_imp where id = #{id} and status = 1 order by id desc limit 1
+    </select>
+    <select id="findListByRoleId" resultType="SysRoleImp">
+        select * from sys_role_imp
+        <where>
+            <if test="true">
+                <![CDATA[ AND `status` = 1 ]]>
+            </if>
+            <if test="roleId != null and roleId != 0">
+                <![CDATA[ AND role_id = #{roleId} ]]>
+            </if>
+            <if test="impType != null and impType != 0">
+                <![CDATA[ AND imp_type = #{impType} ]]>
+            </if>
+            <if test="impId != null and impId != 0">
+                <![CDATA[ AND imp_id = #{impId} ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="getImpIdList" resultType="SysRoleImp">
+        select * from sys_role_imp where role_id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        group by imp_id
+    </select>
+    <delete id="delete">
+        delete from sys_role_imp where id = #{id}
+    </delete>
+    <update id="update" parameterType="SysRoleImp">
+        update sys_role_imp set mask_status = #{maskStatus},update_date = now() where id = #{id}
+    </update>
+</mapper>

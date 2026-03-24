@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.vmp.bms.modules.admin.mapper.ImpActivityBackendConfigurationMapper">
+    <select id="findOneById" resultType="ImpActivityBackendConfiguration">
+        select * from imp_activity_backend_configuration where id = #{id} ORDER BY id desc
+    </select>
+    <insert id="add" parameterType="ImpActivityBackendConfiguration" keyProperty="id" useGeneratedKeys="true">
+        insert into imp_activity_backend_configuration(`no`,
+                                                       `name`,
+                                                       `title`,
+                                                       `type`,
+                                                       `style`,
+                                                       `key`,
+                                                       `secret`,
+                                                       `remark`,
+                                                       `start_time`,
+                                                       `end_time`,
+                                                       `status`,
+                                                       `create_user_id`,
+                                                       `create_time`,
+                                                       `update_time`,
+                                                       `rq`,
+                                                       `private_agreement`)
+        values (#{no},
+                #{name},
+                #{title},
+                #{type},
+                #{style},
+                #{key},
+                #{secret},
+                #{remark},
+                #{startTime},
+                #{endTime},
+                #{status},
+                #{createUserId},
+                now(),
+                now(),
+                #{rq},
+                #{privateAgreement})
+    </insert>
+    <update id="update" parameterType="ImpActivityBackendConfiguration">
+        update imp_activity_backend_configuration set
+                                                      `no` = #{no},
+                                                      `name` = #{name},
+                                                      `title` = #{title},
+                                                      `type` = #{type},
+                                                      `style` = #{style},
+                                                      `key` = #{key},
+                                                      `secret` = #{secret},
+                                                      `remark` = #{remark},
+                                                      `start_time` = #{startTime},
+                                                      `end_time` = #{endTime},
+                                                      `status` = #{status},
+                                                      `update_time` = now(),
+                                                      `private_agreement` = #{privateAgreement}
+                                                  where `id` = #{id}
+    </update>
+    <select id="getImpTeamUpListInfo" resultType="ImpActivityBackendConfiguration">
+        SELECT
+            *
+        FROM
+            imp_activity_backend_configuration
+        <where>
+            <if test="true">
+                <![CDATA[ create_user_id = #{createUserId} ]]>
+            </if>
+            <if test="title != null and title != ''">
+                <![CDATA[ AND title like concat('%',#{title},'%') ]]>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                <![CDATA[ AND start_time >= #{startTime} ]]>
+            </if>
+            <if test="endTime != null and endTime != ''">
+                <![CDATA[ AND end_time <= #{endTime} ]]>
+            </if>
+            <if test="status != null and status == 1 ">
+                <![CDATA[ AND start_time > now() ]]>
+            </if>
+            <if test="status != null and status == 2 ">
+                <![CDATA[ AND start_time <= now() AND end_time >= now() AND status != 5 ]]>
+            </if>
+            <if test="status != null and status == 7 ">
+                <![CDATA[ AND ((start_time > now()) OR (start_time <= now() AND end_time >= now() AND status != 5)) ]]>
+            </if>
+            <if test="status != null and status == 4 ">
+                <![CDATA[ AND end_time < now() ]]>
+            </if>
+            <if test="status != null and status == 5 ">
+                <![CDATA[ AND status = 5 ]]>
+            </if>
+            <if test="type != null and type != '' ">
+                <![CDATA[ AND type = #{type}  ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+    <select id="getImpListInfo" resultType="ImpActivityBackendConfiguration">
+        SELECT
+        *
+        FROM
+        imp_activity_backend_configuration
+        <where>
+            <if test="title != null and title != ''">
+                <![CDATA[ AND title like concat('%',#{title},'%') ]]>
+            </if>
+            <if test="startTime != null and startTime != ''">
+                <![CDATA[ AND start_time >= #{startTime} ]]>
+            </if>
+            <if test="endTime != null and endTime != ''">
+                <![CDATA[ AND end_time <= #{endTime} ]]>
+            </if>
+            <if test="status != null and status == 1 ">
+                <![CDATA[ AND start_time > now() ]]>
+            </if>
+            <if test="status != null and status == 2 ">
+                <![CDATA[ AND start_time <= now() AND end_time >= now() AND status != 5 ]]>
+            </if>
+            <if test="status != null and status == 7 ">
+                <![CDATA[ AND ((start_time > now()) OR (start_time <= now() AND end_time >= now() AND status != 5)) ]]>
+            </if>
+            <if test="status != null and status == 4 ">
+                <![CDATA[ AND end_time < now() ]]>
+            </if>
+            <if test="status != null and status == 5 ">
+                <![CDATA[ AND status = 5 ]]>
+            </if>
+            <if test="type != null and type != '' ">
+                <![CDATA[ AND type = #{type}  ]]>
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>    
