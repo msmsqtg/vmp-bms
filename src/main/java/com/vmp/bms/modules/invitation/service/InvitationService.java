@@ -22,7 +22,7 @@ public interface InvitationService {
      * @param pageSize 每页大小
      * @return 包含活动列表和总数的JSONObject
      */
-    JSONObject getActivityList(Integer pageIndex, Integer pageSize);
+    JSONObject getActivityList(Integer pageIndex, Integer pageSize, Long createBy);
 
     /**
      * 新增或编辑活动
@@ -36,7 +36,7 @@ public interface InvitationService {
      * @param activityJson 活动信息JSON对象
      * @return 操作结果
      */
-    JSONObject saveActivity(JSONObject activityJson);
+    JSONObject saveActivity(JSONObject activityJson, Long createBy);
     
     /**
      * 邀请用户注册登录验证

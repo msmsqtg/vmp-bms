@@ -64,12 +64,12 @@ public class InvitationServiceImpl implements InvitationService {
     }
 
     @Override
-    public JSONObject getActivityList(Integer pageIndex, Integer pageSize) {
+    public JSONObject getActivityList(Integer pageIndex, Integer pageSize, Long createBy) {
         JSONObject result = new JSONObject();
         
         // 使用PageHelper进行分页
         PageHelper.startPage(pageIndex, pageSize);
-        List<VmpInvActivity> activityList = invitationMapper.getActivityList();
+        List<VmpInvActivity> activityList = invitationMapper.getActivityList(createBy);
         
         // 获取分页信息
         PageInfo<VmpInvActivity> pageInfo = new PageInfo<>(activityList);
@@ -114,221 +114,309 @@ public class InvitationServiceImpl implements InvitationService {
         return result;
     }
     
+//    @Override
+//    public JSONObject saveActivity(JSONObject activityJson, Long createBy) {
+//        JSONObject result = new JSONObject();
+//
+//        try {
+//            // 构建VmpInvActivity对象
+//            VmpInvActivity activity = new VmpInvActivity();
+//            activity.setCreateBy(createBy);
+//
+//            // 设置基本字段
+//            if (activityJson.containsKey("id")) {
+//                activity.setId(activityJson.getLong("id"));
+//            }
+//            if (activityJson.containsKey("store_id")) {
+//                activity.setStoreId(activityJson.getLong("store_id"));
+//            }
+//            if (activityJson.containsKey("title")) {
+//                activity.setTitle(activityJson.getString("title"));
+//            }
+//            if (activityJson.containsKey("name")) {
+//                activity.setName(activityJson.getString("name"));
+//            }
+//            if (activityJson.containsKey("activity_no")) {
+//                activity.setActivityNo(activityJson.getString("activity_no"));
+//            }
+//
+//            // 处理时间字段
+//            if (activityJson.containsKey("start_time")) {
+//                String startTimeStr = activityJson.getString("start_time");
+//                if (startTimeStr != null && !startTimeStr.isEmpty()) {
+//                    java.util.Date startTime = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(startTimeStr);
+//                    activity.setStartTime(new java.sql.Timestamp(startTime.getTime()));
+//                }
+//            }
+//            if (activityJson.containsKey("end_time")) {
+//                String endTimeStr = activityJson.getString("end_time");
+//                if (endTimeStr != null && !endTimeStr.isEmpty()) {
+//                    java.util.Date endTime = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(endTimeStr);
+//                    activity.setEndTime(new java.sql.Timestamp(endTime.getTime()));
+//                }
+//            }
+//
+//            // 处理数组字段
+//            if (activityJson.containsKey("home_bg_pic")) {
+//                activity.setHomeBgPic(activityJson.getJSONArray("home_bg_pic").toString());
+//            }
+//
+//            // 处理数字字段
+//            if (activityJson.containsKey("activity_type")) {
+//                activity.setActivityType(activityJson.getByte("activity_type"));
+//            }
+//            if (activityJson.containsKey("activity_id")) {
+//                activity.setActivityId(activityJson.getLong("activity_id"));
+//            }
+//            if (activityJson.containsKey("carrier_type")) {
+//                activity.setCarrierType(activityJson.getByte("carrier_type"));
+//            }
+//            if (activityJson.containsKey("activity_switch")) {
+//                activity.setActivitySwitch(activityJson.getByte("activity_switch"));
+//            }
+//            if (activityJson.containsKey("login_switch")) {
+//                activity.setLoginSwitch(activityJson.getByte("login_switch"));
+//            }
+//            if (activityJson.containsKey("login_whitelist_switch")) {
+//                activity.setLoginWhitelistSwitch(activityJson.getByte("login_whitelist_switch"));
+//            }
+//            if (activityJson.containsKey("data_switch")) {
+//                activity.setDataSwitch(activityJson.getByte("data_switch"));
+//            }
+//            if (activityJson.containsKey("c_data_switch")) {
+//                activity.setCDataSwitch(activityJson.getByte("c_data_switch"));
+//            }
+//            if (activityJson.containsKey("customer_switch")) {
+//                activity.setCustomerSwitch(activityJson.getByte("customer_switch"));
+//            }
+//            if (activityJson.containsKey("sign_in_status")) {
+//                activity.setSignInStatus(activityJson.getByte("sign_in_status"));
+//            }
+//            if (activityJson.containsKey("share_mode")) {
+//                activity.setShareMode(activityJson.getByte("share_mode"));
+//            }
+//            if (activityJson.containsKey("invitation_register_num_switch")) {
+//                activity.setInvitationRegisterNumSwitch(activityJson.getByte("invitation_register_num_switch"));
+//            }
+//            if (activityJson.containsKey("invitation_register_num")) {
+//                activity.setInvitationRegisterNum(activityJson.getInteger("invitation_register_num"));
+//            }
+//            if (activityJson.containsKey("whitelist_qty_switch")) {
+//                activity.setWhitelistQtySwitch(activityJson.getByte("whitelist_qty_switch"));
+//            }
+//            if (activityJson.containsKey("invitation_code_switch")) {
+//                activity.setInvitationCodeSwitch(activityJson.getByte("invitation_code_switch"));
+//            }
+//            if (activityJson.containsKey("third_url_switch")) {
+//                activity.setThirdUrlSwitch(activityJson.getByte("third_url_switch"));
+//            }
+//            if (activityJson.containsKey("redirect_page")) {
+//                activity.setRedirectPage(activityJson.getByte("redirect_page"));
+//            }
+//            if (activityJson.containsKey("third_exam_verify")) {
+//                activity.setThirdExamVerify(activityJson.getByte("third_exam_verify"));
+//            }
+//            if (activityJson.containsKey("third_exam_id")) {
+//                activity.setThirdExamId(activityJson.getInteger("third_exam_id"));
+//            }
+//            if (activityJson.containsKey("invitation_code_num")) {
+//                activity.setInvitationCodeNum(activityJson.getByte("invitation_code_num"));
+//            }
+//            if (activityJson.containsKey("top_dept_id")) {
+//                activity.setTopDeptId(activityJson.getLong("top_dept_id"));
+//            }
+//            if (activityJson.containsKey("tenant_id")) {
+//                activity.setTenantId(activityJson.getLong("tenant_id"));
+//            }
+//            if (activityJson.containsKey("is_del")) {
+//                activity.setIsDel(activityJson.getByte("is_del"));
+//            }
+//
+//            // 新增字段映射：下划线格式转驼峰格式
+//            if (activityJson.containsKey("invitation_rule_switch")) {
+//                activity.setInvitationRuleSwitch(activityJson.getByte("invitation_rule_switch"));
+//            }
+//            if (activityJson.containsKey("invitation_rule_setting")) {
+//                activity.setInvitationRuleSetting(activityJson.getString("invitation_rule_setting"));
+//            }
+//            if (activityJson.containsKey("share_mode")) {
+//                activity.setShareMode(activityJson.getByte("share_mode"));
+//            }
+//            if (activityJson.containsKey("share_qrcode_validity")) {
+//                activity.setShareQrcodeValidity(activityJson.getInteger("share_qrcode_validity"));
+//            }
+//            if (activityJson.containsKey("third_vote_verify")) {
+//                activity.setThirdVoteVerify(activityJson.getByte("third_vote_verify"));
+//            }
+//            if (activityJson.containsKey("third_vote_icon")) {
+//                activity.setThirdVoteIcon(activityJson.getString("third_vote_icon"));
+//            }
+//            if (activityJson.containsKey("third_vote_activity_no")) {
+//                activity.setThirdVoteActivityNo(activityJson.getString("third_vote_activity_no"));
+//            }
+//            if (activityJson.containsKey("exchange_activity_no")) {
+//                activity.setExchangeActivityNo(activityJson.getString("exchange_activity_no"));
+//            }
+//            if (activityJson.containsKey("team_up_switch")) {
+//                activity.setTeamUpSwitch(activityJson.getByte("team_up_switch"));
+//            }
+//            if (activityJson.containsKey("team_up_icon")) {
+//                activity.setTeamUpIcon(activityJson.getString("team_up_icon"));
+//            }
+//            if (activityJson.containsKey("team_up_id")) {
+//                activity.setTeamUpId(activityJson.getLong("team_up_id"));
+//            }
+//            if (activityJson.containsKey("team_purchase_switch")) {
+//                activity.setTeamPurchaseSwitch(activityJson.getByte("team_purchase_switch"));
+//            }
+//            if (activityJson.containsKey("team_purchase_icon")) {
+//                activity.setTeamPurchaseIcon(activityJson.getString("team_purchase_icon"));
+//            }
+//
+//            // 处理字符串字段
+//            if (activityJson.containsKey("login_form")) {
+//                activity.setLoginForm(activityJson.getString("login_form"));
+//            }
+//            if (activityJson.containsKey("data_form")) {
+//                activity.setDataForm(activityJson.getString("data_form"));
+//            }
+//            if (activityJson.containsKey("c_data_form")) {
+//                activity.setCDataForm(activityJson.getString("c_data_form"));
+//            }
+//            if (activityJson.containsKey("third_url")) {
+//                activity.setThirdUrl(activityJson.getString("third_url"));
+//            }
+//            if (activityJson.containsKey("share_bg_url")) {
+//                activity.setShareBgUrl(activityJson.getString("share_bg_url"));
+//            }
+//            if (activityJson.containsKey("whitelist_qty_switch_msg")) {
+//                activity.setWhitelistQtySwitchMsg(activityJson.getString("whitelist_qty_switch_msg"));
+//            }
+//            if (activityJson.containsKey("invitation_code_switch_msg")) {
+//                activity.setInvitationCodeSwitchMsg(activityJson.getString("invitation_code_switch_msg"));
+//            }
+//
+//            // 处理对象字段
+//            if (activityJson.containsKey("carrier_setting")) {
+//                activity.setCarrierSetting(activityJson.getJSONObject("carrier_setting").toString());
+//            }
+//            if (activityJson.containsKey("share_bg_setting")) {
+//                activity.setShareBgSetting(activityJson.getJSONObject("share_bg_setting").toString());
+//            }
+//            if (activityJson.containsKey("login_setting")) {
+//                activity.setLoginSetting(activityJson.getJSONObject("login_setting").toString());
+//            }
+//            if (activityJson.containsKey("data_setting")) {
+//                activity.setDataSetting(activityJson.getJSONObject("data_setting").toString());
+//            }
+//            if (activityJson.containsKey("c_data_setting")) {
+//                activity.setCDataSetting(activityJson.getJSONObject("c_data_setting").toString());
+//            }
+//            if (activityJson.containsKey("customer_setting")) {
+//                activity.setCustomerSetting(activityJson.getJSONObject("customer_setting").toString());
+//            }
+//            if (activityJson.containsKey("sign_in_settting")) {
+//                activity.setSignInSettting(activityJson.getJSONObject("sign_in_settting").toString());
+//            }
+//            if (activityJson.containsKey("invitation_rule_setting")) {
+//                activity.setInvitationRuleSetting(activityJson.getJSONObject("invitation_rule_setting").toString());
+//            }
+//
+//            // 调用原有的saveActivity方法
+//            result = saveActivity(activity);
+//        } catch (Exception e) {
+//            result.put("code", "B0001");
+//            result.put("msg", e.getMessage());
+//        }
+//
+//        return result;
+//    }
+
     @Override
-    public JSONObject saveActivity(JSONObject activityJson) {
+    public JSONObject saveActivity(JSONObject activityJson, Long createBy) {
         JSONObject result = new JSONObject();
-        
+
         try {
-            // 构建VmpInvActivity对象
-            VmpInvActivity activity = new VmpInvActivity();
-            
-            // 设置基本字段
-            if (activityJson.containsKey("id")) {
-                activity.setId(activityJson.getLong("id"));
-            }
-            if (activityJson.containsKey("store_id")) {
-                activity.setStoreId(activityJson.getLong("store_id"));
-            }
-            if (activityJson.containsKey("title")) {
-                activity.setTitle(activityJson.getString("title"));
-            }
-            if (activityJson.containsKey("name")) {
-                activity.setName(activityJson.getString("name"));
-            }
-            if (activityJson.containsKey("activity_no")) {
-                activity.setActivityNo(activityJson.getString("activity_no"));
-            }
-            
-            // 处理时间字段
-            if (activityJson.containsKey("start_time")) {
-                String startTimeStr = activityJson.getString("start_time");
-                if (startTimeStr != null && !startTimeStr.isEmpty()) {
-                    java.util.Date startTime = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(startTimeStr);
-                    activity.setStartTime(new java.sql.Timestamp(startTime.getTime()));
+            // 1. 使用 Fastjson 的 toJavaObject 自动映射
+            // 它会自动处理下划线到驼峰的转换（如 store_id -> storeId）
+            // 并且能自动解析 standard 格式的日期字符串为 Timestamp
+            VmpInvActivity activity = activityJson.toJavaObject(VmpInvActivity.class);
+
+            // 2. 补全手动传入的业务字段
+            activity.setCreateBy(createBy);
+
+            // 3. 核心修复：处理所有的 JSON 字符串字段（防止 MySQL JSON 类型报错）
+            // 定义所有在数据库中是 JSON 类型，但在实体类中是 String 的字段
+            String[] jsonFields = {
+                    "home_bg_pic",
+                    "carrier_setting",
+                    "share_bg_setting",
+                    "login_setting",
+                    "data_setting",
+                    "c_data_setting",
+                    "customer_setting",
+                    "sign_in_settting",
+                    "invitation_rule_setting",
+                    "login_form",
+                    "data_form",
+                    "c_data_form"
+            };
+
+            for (String fieldKey : jsonFields) {
+                // 获取 JSON 中的原始值
+                Object rawValue = activityJson.get(fieldKey);
+
+                String finalValue = null;
+                if (rawValue != null) {
+                    if (rawValue instanceof JSONObject || rawValue instanceof JSONArray) {
+                        // 如果是对象或数组，转为 JSON 字符串
+                        String str = rawValue.toString();
+                        // 关键：如果是空对象 "{}" 或空数组 "[]"，MySQL 接受；
+                        // 但如果是空字符串 ""，MySQL 报错。
+                        finalValue = str.trim().isEmpty() ? null : str;
+                    } else if (rawValue instanceof String) {
+                        // 如果前端传的就是字符串，进行去空处理
+                        String str = (String) rawValue;
+                        finalValue = str.trim().isEmpty() ? null : str;
+                    }
                 }
+
+                // 将处理后的值重新塞回实体类（此处使用 switch 保证不依赖反射，性能最好）
+                assignStringField(activity, fieldKey, finalValue);
             }
-            if (activityJson.containsKey("end_time")) {
-                String endTimeStr = activityJson.getString("end_time");
-                if (endTimeStr != null && !endTimeStr.isEmpty()) {
-                    java.util.Date endTime = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(endTimeStr);
-                    activity.setEndTime(new java.sql.Timestamp(endTime.getTime()));
-                }
-            }
-            
-            // 处理数组字段
-            if (activityJson.containsKey("home_bg_pic")) {
-                activity.setHomeBgPic(activityJson.getJSONArray("home_bg_pic").toString());
-            }
-            
-            // 处理数字字段
-            if (activityJson.containsKey("activity_type")) {
-                activity.setActivityType(activityJson.getByte("activity_type"));
-            }
-            if (activityJson.containsKey("activity_id")) {
-                activity.setActivityId(activityJson.getLong("activity_id"));
-            }
-            if (activityJson.containsKey("carrier_type")) {
-                activity.setCarrierType(activityJson.getByte("carrier_type"));
-            }
-            if (activityJson.containsKey("activity_switch")) {
-                activity.setActivitySwitch(activityJson.getByte("activity_switch"));
-            }
-            if (activityJson.containsKey("login_switch")) {
-                activity.setLoginSwitch(activityJson.getByte("login_switch"));
-            }
-            if (activityJson.containsKey("login_whitelist_switch")) {
-                activity.setLoginWhitelistSwitch(activityJson.getByte("login_whitelist_switch"));
-            }
-            if (activityJson.containsKey("data_switch")) {
-                activity.setDataSwitch(activityJson.getByte("data_switch"));
-            }
-            if (activityJson.containsKey("c_data_switch")) {
-                activity.setCDataSwitch(activityJson.getByte("c_data_switch"));
-            }
-            if (activityJson.containsKey("customer_switch")) {
-                activity.setCustomerSwitch(activityJson.getByte("customer_switch"));
-            }
-            if (activityJson.containsKey("sign_in_status")) {
-                activity.setSignInStatus(activityJson.getByte("sign_in_status"));
-            }
-            if (activityJson.containsKey("share_mode")) {
-                activity.setShareMode(activityJson.getByte("share_mode"));
-            }
-            if (activityJson.containsKey("invitation_register_num_switch")) {
-                activity.setInvitationRegisterNumSwitch(activityJson.getByte("invitation_register_num_switch"));
-            }
-            if (activityJson.containsKey("invitation_register_num")) {
-                activity.setInvitationRegisterNum(activityJson.getInteger("invitation_register_num"));
-            }
-            if (activityJson.containsKey("whitelist_qty_switch")) {
-                activity.setWhitelistQtySwitch(activityJson.getByte("whitelist_qty_switch"));
-            }
-            if (activityJson.containsKey("invitation_code_switch")) {
-                activity.setInvitationCodeSwitch(activityJson.getByte("invitation_code_switch"));
-            }
-            if (activityJson.containsKey("third_url_switch")) {
-                activity.setThirdUrlSwitch(activityJson.getByte("third_url_switch"));
-            }
-            if (activityJson.containsKey("redirect_page")) {
-                activity.setRedirectPage(activityJson.getByte("redirect_page"));
-            }
-            if (activityJson.containsKey("third_exam_verify")) {
-                activity.setThirdExamVerify(activityJson.getByte("third_exam_verify"));
-            }
-            if (activityJson.containsKey("third_exam_id")) {
-                activity.setThirdExamId(activityJson.getInteger("third_exam_id"));
-            }
-            if (activityJson.containsKey("invitation_code_num")) {
-                activity.setInvitationCodeNum(activityJson.getByte("invitation_code_num"));
-            }
-            if (activityJson.containsKey("top_dept_id")) {
-                activity.setTopDeptId(activityJson.getLong("top_dept_id"));
-            }
-            if (activityJson.containsKey("tenant_id")) {
-                activity.setTenantId(activityJson.getLong("tenant_id"));
-            }
-            if (activityJson.containsKey("is_del")) {
-                activity.setIsDel(activityJson.getByte("is_del"));
-            }
-            
-            // 新增字段映射：下划线格式转驼峰格式
-            if (activityJson.containsKey("invitation_rule_switch")) {
-                activity.setInvitationRuleSwitch(activityJson.getByte("invitation_rule_switch"));
-            }
-            if (activityJson.containsKey("invitation_rule_setting")) {
-                activity.setInvitationRuleSetting(activityJson.getString("invitation_rule_setting"));
-            }
-            if (activityJson.containsKey("share_mode")) {
-                activity.setShareMode(activityJson.getByte("share_mode"));
-            }
-            if (activityJson.containsKey("share_qrcode_validity")) {
-                activity.setShareQrcodeValidity(activityJson.getInteger("share_qrcode_validity"));
-            }
-            if (activityJson.containsKey("third_vote_verify")) {
-                activity.setThirdVoteVerify(activityJson.getByte("third_vote_verify"));
-            }
-            if (activityJson.containsKey("third_vote_icon")) {
-                activity.setThirdVoteIcon(activityJson.getString("third_vote_icon"));
-            }
-            if (activityJson.containsKey("third_vote_activity_no")) {
-                activity.setThirdVoteActivityNo(activityJson.getString("third_vote_activity_no"));
-            }
-            if (activityJson.containsKey("exchange_activity_no")) {
-                activity.setExchangeActivityNo(activityJson.getString("exchange_activity_no"));
-            }
-            if (activityJson.containsKey("team_up_switch")) {
-                activity.setTeamUpSwitch(activityJson.getByte("team_up_switch"));
-            }
-            if (activityJson.containsKey("team_up_icon")) {
-                activity.setTeamUpIcon(activityJson.getString("team_up_icon"));
-            }
-            if (activityJson.containsKey("team_up_id")) {
-                activity.setTeamUpId(activityJson.getLong("team_up_id"));
-            }
-            if (activityJson.containsKey("team_purchase_switch")) {
-                activity.setTeamPurchaseSwitch(activityJson.getByte("team_purchase_switch"));
-            }
-            if (activityJson.containsKey("team_purchase_icon")) {
-                activity.setTeamPurchaseIcon(activityJson.getString("team_purchase_icon"));
-            }
-            
-            // 处理字符串字段
-            if (activityJson.containsKey("login_form")) {
-                activity.setLoginForm(activityJson.getString("login_form"));
-            }
-            if (activityJson.containsKey("data_form")) {
-                activity.setDataForm(activityJson.getString("data_form"));
-            }
-            if (activityJson.containsKey("c_data_form")) {
-                activity.setCDataForm(activityJson.getString("c_data_form"));
-            }
-            if (activityJson.containsKey("third_url")) {
-                activity.setThirdUrl(activityJson.getString("third_url"));
-            }
-            if (activityJson.containsKey("share_bg_url")) {
-                activity.setShareBgUrl(activityJson.getString("share_bg_url"));
-            }
-            if (activityJson.containsKey("whitelist_qty_switch_msg")) {
-                activity.setWhitelistQtySwitchMsg(activityJson.getString("whitelist_qty_switch_msg"));
-            }
-            if (activityJson.containsKey("invitation_code_switch_msg")) {
-                activity.setInvitationCodeSwitchMsg(activityJson.getString("invitation_code_switch_msg"));
-            }
-            
-            // 处理对象字段
-            if (activityJson.containsKey("carrier_setting")) {
-                activity.setCarrierSetting(activityJson.getJSONObject("carrier_setting").toString());
-            }
-            if (activityJson.containsKey("share_bg_setting")) {
-                activity.setShareBgSetting(activityJson.getJSONObject("share_bg_setting").toString());
-            }
-            if (activityJson.containsKey("login_setting")) {
-                activity.setLoginSetting(activityJson.getJSONObject("login_setting").toString());
-            }
-            if (activityJson.containsKey("data_setting")) {
-                activity.setDataSetting(activityJson.getJSONObject("data_setting").toString());
-            }
-            if (activityJson.containsKey("c_data_setting")) {
-                activity.setCDataSetting(activityJson.getJSONObject("c_data_setting").toString());
-            }
-            if (activityJson.containsKey("customer_setting")) {
-                activity.setCustomerSetting(activityJson.getJSONObject("customer_setting").toString());
-            }
-            if (activityJson.containsKey("sign_in_settting")) {
-                activity.setSignInSettting(activityJson.getJSONObject("sign_in_settting").toString());
-            }
-            if (activityJson.containsKey("invitation_rule_setting")) {
-                activity.setInvitationRuleSetting(activityJson.getJSONObject("invitation_rule_setting").toString());
-            }
-            
-            // 调用原有的saveActivity方法
+
+            // 4. 调用持久层保存逻辑
             result = saveActivity(activity);
+
         } catch (Exception e) {
+            // 打印堆栈方便排查
+            e.printStackTrace();
             result.put("code", "B0001");
-            result.put("msg", e.getMessage());
+            result.put("msg", "保存异常：" + e.getMessage());
         }
-        
+
         return result;
+    }
+
+    /**
+     * 辅助方法：将处理后的安全字符串赋值给实体类
+     * 确保传给 MySQL JSON 类型的字段要么是有效的 JSON 字符串，要么是 null
+     */
+    private void assignStringField(VmpInvActivity activity, String fieldKey, String value) {
+        switch (fieldKey) {
+            case "home_bg_pic": activity.setHomeBgPic(value); break;
+            case "carrier_setting": activity.setCarrierSetting(value); break;
+            case "share_bg_setting": activity.setShareBgSetting(value); break;
+            case "login_setting": activity.setLoginSetting(value); break;
+            case "data_setting": activity.setDataSetting(value); break;
+            case "c_data_setting": activity.setCDataSetting(value); break;
+            case "customer_setting": activity.setCustomerSetting(value); break;
+            case "sign_in_settting": activity.setSignInSettting(value); break;
+            case "invitation_rule_setting": activity.setInvitationRuleSetting(value); break;
+            case "login_form": activity.setLoginForm(value); break;
+            case "data_form": activity.setDataForm(value); break;
+            case "c_data_form": activity.setCDataForm(value); break;
+        }
     }
     
     @Override

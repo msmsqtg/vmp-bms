@@ -2,9 +2,12 @@ package com.vmp.bms.modules.invitation.controller;
 
 import com.alibaba.fastjson.JSONObject;
 import com.vmp.bms.modules.invitation.service.InvitationService;
+import com.vmp.bms.security.user.SecurityUser;
 import com.vmp.bms.utils.ResultInfoDTO;
 import com.vmp.bms.utils.ResultListDTO;
 import io.swagger.annotations.ApiOperation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,6 +17,7 @@ public class InvitationController {
 
     @Autowired
     private InvitationService invitationService;
+    private static Logger logger = LoggerFactory.getLogger(InvitationController.class);
 
     /**
      * 活动主表内容
@@ -57,7 +61,9 @@ public class InvitationController {
         resultListDTO.setCode("00000");
         resultListDTO.setMsg("操作成功");
         try {
-            JSONObject obj = invitationService.getActivityList(pageIndex, pageSize);
+            long createBy = SecurityUser.getUser().getId();
+            logger.info("1. cuId初始值: " + createBy);
+            JSONObject obj = invitationService.getActivityList(pageIndex, pageSize, createBy);
             resultListDTO.setPages(obj.getIntValue("pages"));
             resultListDTO.setTotal(obj.getIntValue("total"));
             resultListDTO.setPageSize(obj.getIntValue("pageSize"));
@@ -83,9 +89,15 @@ public class InvitationController {
         infoDTO.setCode("00000");
         infoDTO.setMsg("操作成功");
         try {
+            long createBy = SecurityUser.getUser().getId();
+            logger.info("1. cuId初始值: " + createBy);
             // 调用服务层方法
-            JSONObject obj = invitationService.saveActivity(activityJson);
+            JSONObject obj = invitationService.saveActivity(activityJson, createBy);
+            if(obj != null&&!obj.getString("code").equals("00000")){
+                throw new Exception(obj.getString("msg"));
+            }
             infoDTO.setData(obj);
+
         } catch (Exception e) {
             infoDTO.setCode("B0001");
             infoDTO.setMsg(e.getMessage());

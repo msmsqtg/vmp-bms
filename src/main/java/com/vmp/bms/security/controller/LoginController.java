@@ -33,7 +33,6 @@ import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpHeaders;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -58,7 +57,6 @@ public class LoginController {
     private final CaptchaService captchaService;
     private final SysLogLoginService sysLogLoginService;
 
-    @CrossOrigin(origins = {"*"})
     @GetMapping("captcha")
     @Operation(summary = "验证码")
     @Parameter(in = ParameterIn.QUERY, ref = "string", name = "uuid", required = true)

@@ -97,7 +97,6 @@ public class SysDeptController {
 
     @GetMapping("top/list")
     @Operation(summary = "顶级机构列表")
-    @RequiresPermissions("sys:dept:list")
     public Result<List<SysDeptDTO>> getTopDeptList(@RequestParam(value = "id", required = false) Long id) {
         List<SysDeptDTO> list = sysDeptService.getTopDeptList(id);
 

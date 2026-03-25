@@ -26,7 +26,7 @@ public interface InvitationMapper {
      * 查询活动列表
      * @return 活动列表
      */
-    List<VmpInvActivity> getActivityList();
+    List<VmpInvActivity> getActivityList(Long createBy);
 
     /**
      * 新增活动

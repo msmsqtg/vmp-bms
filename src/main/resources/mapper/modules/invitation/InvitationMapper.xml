@@ -10,7 +10,7 @@
     </select>
     
     <select id="getActivityList" resultType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity">
-        SELECT * FROM vmp_inv_activity WHERE is_del = 0 ORDER BY id DESC
+        SELECT * FROM vmp_inv_activity WHERE is_del = 0 AND create_by = #{createBy} ORDER BY id DESC
     </select>
     
     <insert id="insertActivity" parameterType="com.vmp.bms.modules.invitation.pojo.VmpInvActivity" keyProperty="id" useGeneratedKeys="true">
