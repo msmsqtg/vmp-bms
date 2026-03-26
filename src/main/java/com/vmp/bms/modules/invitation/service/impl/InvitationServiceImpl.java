@@ -458,8 +458,9 @@ public class InvitationServiceImpl implements InvitationService {
                     JSONObject formItem = formArray.getJSONObject(i);
                     String paramsName = formItem.getString("params_name");
                     Integer requiredSwitch = formItem.getInteger("required_switch");
+                    Integer chooseSwitch = formItem.getInteger("choose_switch");
                     
-                    if (requiredSwitch != null && requiredSwitch == 1) {
+                    if (chooseSwitch != null && chooseSwitch == 1 && requiredSwitch != null && requiredSwitch == 1) {
                         // 必填字段
                         String value = formData.get(paramsName);
                         if (StringTools.isNullOrBlank(value)) {
